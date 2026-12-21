@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#060c15"><title>Pilot or Pass? · Night Shift · Walid Sharif</title><meta name="description" content="Would you fund a harbour robotics trial? An interactive experiment in a fictional Western Australian port."><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2052%2038%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M2%207L11%2031L20%2010L28%2031L38%207H49M8%207L12%2018M25%207L29%2017M50%2014H42L39%2020H49L44%2031H34%22%20stroke%3D%22%23ffc473%22%20stroke-width%3D%223.4%22%20stroke-linejoin%3D%22bevel%22%2F%3E%3C%2Fsvg%3E"><style>:root{color-scheme:dark;--ink:#f6f4ea;--muted:#a0b3c7;--panel:#0c1726;--line:#233448;--blue:#52beff;--gold:#ffc570;--mono:"Cascadia Mono",Consolas,"Liberation Mono",monospace;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);background:#060c15;font-synthesis:none}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}body{font-size:16px;line-height:1.5;min-height:100vh}
+button,select,input{color:inherit;font:inherit;accent-color:var(--blue);min-width:0}
+button,select,input[type=number],input[type=text],.ns-btn{border:1px solid #34465b;border-radius:7px;background:#101e2d;line-height:1.2;padding:.66em 1em;font-size:14px}
+button,.ns-btn{font-weight:600;cursor:pointer;transition:background .16s,color .16s,border-color .16s}
+button:hover:not(:disabled),.ns-btn:hover{background:#213249;border-color:#6683a1}
+button.primary{background:var(--blue);color:#04111a;border-color:transparent}
+button.primary:hover{background:#93dcff}
+button:disabled{opacity:.52;cursor:default}
+input[type=range],select,summary{cursor:pointer}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #ffd279;outline-offset:4px}
+::selection{background:#85cdfb;color:#051020}
+.ns-frame{width:min(92%,1180px);margin-inline:auto}
+.ns-top{position:relative;z-index:3;border-bottom:1px solid #94bdde21}
+.ns-top>div,.ns-footer>div,.ns-title,.ns-brand,.ns-nav,.ns-git,.ns-next{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.ns-top>div{height:80px}
+.ns-top a,.ns-footer a,.ns-title a{text-decoration:none}
+.ns-top a:hover,.ns-footer a:hover,.ns-title a:hover{color:var(--gold)}
+.ns-brand{font-size:17px;gap:11px;letter-spacing:-.45px;font-weight:650}
+.ns-brand svg{width:42px;height:38px}
+.ns-nav{gap:34px;font-size:14px;color:#c6d2de;font-weight:500}
+.ns-git,.ns-next{gap:9px}
+.ns-git svg{width:18px;height:18px}
+.ns-git .external{font-size:17px;line-height:1}
+.ns-flag{font:600 12px var(--mono);letter-spacing:1.65px;text-transform:uppercase;color:var(--gold)}
+.ns-title{padding:30px 0 26px}
+.ns-title h1{font-size:clamp(38px,4vw,56px);letter-spacing:-.052em;font-weight:590;line-height:1.12;margin:8px 0}
+.ns-title .ns-lede{font-size:17px;color:#b1c1d2}
+.ns-title>a{font-size:14px;color:var(--blue);white-space:nowrap}
+.ns-footer{margin-top:60px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.ns-footer>div{padding:28px 0 40px;flex-wrap:wrap}
+.ns-footer .ns-next{color:var(--ink);font-weight:600}
+.ns-skip{position:absolute;left:1em;top:-100px;z-index:50;background:#fff;color:#000;padding:12px}
+.ns-skip:focus{top:4px}
+.ns-source{border:1px solid var(--line);background:#07121d;color:var(--ink);border-radius:12px;width:min(94vw,940px);height:85vh;padding:20px}
+.ns-source::backdrop{background:#000a}.ns-source pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 var(--mono);color:#b4defa}.ns-source header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-20px;background:#07121d;padding:10px 0}
+@media(max-width:700px){
+.ns-top>div{height:64px;gap:8px}.ns-brand{font-size:15px;gap:6px}.ns-brand svg{width:33px;height:30px}.ns-nav{gap:18px;font-size:13px}.ns-git span,.ns-about-link{display:none}.ns-git svg{width:21px;height:21px}
+.ns-title{align-items:start;flex-direction:column;gap:10px;padding:24px 0 18px}.ns-title .ns-lede{font-size:15px}.ns-title h1{margin:5px 0}.ns-footer{margin-top:34px}.ns-footer>div{padding:22px 0}.ns-flag{font-size:11px;letter-spacing:1.2px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+
+.pp {
+  --pp-bg: #091523;
+  --pp-panel: #0e1e30;
+  --pp-line: #2a4054;
+  --pp-a: #60c9ff;
+  --pp-b: #ffc16b;
+  --pp-text: #f6f4ea;
+  --pp-muted: #b5c9dc;
+  --pp-number: 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
+  display: grid;
+  grid-template-columns: minmax(418px, .88fr) minmax(0, 1.12fr);
+  gap: 18px;
+  font-size: 14px;
+  color: var(--pp-text);
+  font-variant-numeric: tabular-nums;
+}
+.pp *, .pp *::before, .pp *::after { box-sizing: border-box; }
+.pp h2, .pp h3, .pp p { margin: 0; }
+.pp article, .pp-method {
+  min-width: 0;
+  padding: clamp(18px, 1.8vw, 26px);
+  border-radius: 16px;
+  border: 1px solid #22374b;
+  background: var(--pp-bg);
+}
+.pp .pp-top { display: flex; min-height: 33px; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.pp h2 { font-size: clamp(18px, 1.6vw, 22px); font-weight: 570; line-height: 1.12; letter-spacing: -.03em; }
+.pp button {
+  min-height: 34px; padding: 7px 10px;
+  display: inline-flex; gap: 6px; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 550; line-height: 1.3; letter-spacing: 0; font-family: inherit; text-transform: none;
+  border: 1px solid #33506a; border-radius: 7px;
+  background: #11263b; color: #dfedfd;
+  cursor: pointer;
+}
+.pp #pp-reset { background: transparent; border-color: var(--pp-line); padding-inline: 10px; color: var(--pp-muted); }
+.pp button:disabled { opacity: .55; cursor: default; }
+.pp button:not(:disabled):hover, .pp #pp-reset:hover { background: #16354e; color: #fff; border-color: var(--pp-a); }
+.pp :is(input, summary, button):focus-visible { outline: 2px solid var(--pp-a); outline-offset: 2px; }
+.pp .pp-key { font-size: 13px; font-weight: 550; line-height: 1.15; letter-spacing: 0; display: inline-flex; align-items: center; gap: 7px; }
+.pp .pp-key::before { content: ''; display: inline-block; width: 16px; border-top: 2px solid; }
+.pp .pp-c0 { color: var(--pp-a); }
+.pp .pp-c1 { color: var(--pp-b); }
+.pp .pp-c1::before { border-top-style: dashed; }
+.pp table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 0; }
+.pp th, .pp td { font-size: 13px; font-weight: 450; text-align: right; padding: 3px 0 3px 9px; vertical-align: middle; line-height: 1.25; }
+.pp th:first-child { width: 40%; padding-left: 0; text-align: left; color: var(--pp-muted); }
+.pp thead th { padding-top: 6px; padding-bottom: 9px; }
+.pp thead th:first-child, .pp .pp-horizon, .pp .pp-insight h3 {
+  color: #9bb8cd;
+  font: 500 11px/1.35 var(--pp-number);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+.pp .pp-entry { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; position: relative; }
+.pp .pp-entry span {
+  position: absolute; pointer-events: none; left: 10px; top: 50%; transform: translateY(-50%);
+  font: 13px var(--pp-number); color: #8eabc2;
+}
+.pp .pp-entry input {
+  grid-column: 1 / -1;
+  width: 100%; min-width: 0; height: 35px; text-align: right;
+  border: 1px solid #2e445a; border-radius: 6px;
+  padding: 5px 9px;
+  font: 15px/1.3 var(--pp-number); color: #f1f6fb;
+  background: #102035;
+}
+.pp .pp-entry span + input { padding-left: 22px; }
+.pp .pp-entry input:hover { border-color: #6594b2; }
+.pp .pp-entry input[aria-invalid] { border-color: #ff9687; }
+.pp #pp-errors p { margin: 5px 0; font-size: 13px; line-height: 1.4; color: #ffa99e; }
+.pp-actions { display: flex; justify-content: space-between; gap: 7px; margin: 11px 0 7px; }
+.pp .pp-actions button { flex: 1 1 auto; padding-inline: 6px; }
+.pp .pp-actions #pp-stress { border-color: #82613c; color: #ffcf8b; background: #332822; }
+.pp .pp-actions #pp-stress:hover { border-color: var(--pp-b); background: #483323; }
+.pp .pp-hint { color: #9fb6c9; font-size: 12px; line-height: 1.4; margin: 0 0 12px; }
+.pp .pp-metrics { border-top: 1px solid var(--pp-line); }
+.pp .pp-metrics thead th { padding-top: 14px; }
+.pp .pp-metrics td {
+  font: 600 14px/1.25 var(--pp-number);
+  overflow-wrap: anywhere;
+}
+.pp .pp-metrics tbody th, .pp .pp-metrics td { padding-block: 6px; }
+.pp .pp-metrics tr:first-child td { color: var(--pp-a); }
+.pp .pp-metrics tr:first-child td:last-child { color: var(--pp-b); }
+.pp .pp-metrics td small { display: block; font: 11px/1.3 'Segoe UI', sans-serif; color: var(--pp-muted); }
+.pp .pp-chart {
+  display: flex; flex-direction: column;
+  background: radial-gradient(ellipse 90% 60% at 80% 10%, #0e2539, transparent), var(--pp-bg);
+}
+.pp .pp-horizon { white-space: nowrap; text-align: right; }
+.pp .pp-totals { display: grid; grid-template-columns: 1fr 1fr; margin: 5px 0 12px; }
+.pp .pp-totals > div { min-width: 0; }
+.pp .pp-totals > div + div { border-left: 1px solid var(--pp-line); padding-left: 7%; }
+.pp .pp-totals strong {
+  display: block; margin-top: 2px; color: var(--pp-a);
+  font-size: clamp(23px, 2.75vw, 38px); letter-spacing: -.045em; font-weight: 560; line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+.pp .pp-totals strong.pp-long { font-size: clamp(18px, 1.6vw, 23px); }
+.pp .pp-totals div + div strong { color: var(--pp-b); }
+.pp .pp-plot { position: relative; touch-action: pan-y; cursor: crosshair; width: 100%; min-height: 205px; }
+.pp .pp-plot svg { display: block; max-width: 100%; height: auto; }
+.pp .pp-plot text { font: 11px var(--pp-number); fill: #a1bed4; }
+.pp .pp-plot p { padding: 44px 0; font-size: 14px; color: var(--pp-muted); }
+.pp .pp-plot small { display: block; text-align: right; font-size: 12px; color: var(--pp-muted); }
+.pp .pp-time { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.pp .pp-time span { flex: 0 0 72px; font: 14px var(--pp-number); }
+.pp .pp-time input {
+  flex: 1; margin: 0; padding: 0; height: 34px; min-width: 0;
+  background: transparent; border: none; cursor: pointer; accent-color: #67c3f5;
+}
+.pp .pp-insight { border-top: 1px solid var(--pp-line); margin-top: auto; padding-top: 16px; }
+.pp .pp-insight:empty { display: none; }
+.pp .pp-insight h3 { color: var(--pp-a); }
+.pp .pp-insight p { font-size: 15px; color: #ccdeec; line-height: 1.55; margin-top: 6px; }
+.pp .pp-insight strong { color: var(--pp-text); font-weight: 580; }
+.pp .pp-method { grid-column: 1 / -1; padding-block: 17px; }
+.pp .pp-method summary { color: #dfedfa; cursor: pointer; font-size: 15px; font-weight: 520; }
+.pp .pp-method summary::marker { color: var(--pp-a); }
+.pp .pp-method p { color: var(--pp-muted); font-size: 14px; line-height: 1.55; margin-top: 12px; }
+.pp #pp-maths { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 22px; padding-bottom: 15px; border-bottom: 1px solid var(--pp-line); }
+.pp #pp-maths > div { min-width: 0; }
+.pp #pp-maths p { overflow-wrap: anywhere; font: 14px/1.4 var(--pp-number); }
+.pp #pp-maths strong { display: block; color: var(--pp-text); font: 500 14px/1.4 'Segoe UI', sans-serif; }
+@media (max-width: 960px) {
+  .pp { grid-template-columns: minmax(0,1fr); }
+  .pp .pp-totals strong { font-size: clamp(22px, 4.4vw, 36px); }
+  .pp .pp-entry input { font-size: 16px; height: 39px; }
+  .pp button { min-height: 40px; }
+}
+@media (max-width: 540px) {
+  .pp { gap: 12px; }
+  .pp article, .pp .pp-method { padding: 16px 12px; border-radius: 12px; }
+  .pp th, .pp td { font-size: 12px; padding-left: 5px; }
+  .pp th:first-child { width: 36%; }
+  .pp .pp-entry input { padding-inline: 5px; }
+  .pp .pp-entry span { left: 6px; font-size: 12px; }
+  .pp .pp-entry span + input { padding-left: 15px; }
+  .pp .pp-key { font-size: 12px; gap: 5px; }
+  .pp .pp-key::before { width: 11px; }
+  .pp .pp-metrics td { font-size: 13px; }
+  .pp .pp-time { margin-bottom: 8px; }
+  .pp .pp-insight p { font-size: 14px; }
+  .pp .pp-method summary { font-size: 14px; }
+  .pp #pp-maths { grid-template-columns: minmax(0, 1fr); }
+  .pp .pp-totals strong.pp-long { font-size: 16px; }
+}
+@media (max-width: 375px) {
+  .pp .pp-top { gap: 5px; }
+  .pp .pp-horizon, .pp thead th:first-child { font-size: 10px; letter-spacing: .035em; }
+  .pp .pp-metrics td, .pp th { font-size: 11px; }
+  .pp .pp-metrics td { font-size: 12px; }
+  .pp .pp-key { font-size: 11px; }
+  .pp .pp-key::before { width: 8px; }
+  .pp .pp-entry input { font-size: 16px; }
+  .pp .pp-totals strong { font-size: 19px; }
+  .pp .pp-actions button { padding-inline: 3px; font-size: 11px; }
+}
+</style></head>
+<body><a class="ns-skip" href="#main">Skip to content</a><header class="ns-top"><div class="ns-frame"><a class="ns-brand" href="../night-shift/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 38" fill="none" aria-hidden="true"><path d="M2 7L11 31L20 10L28 31L38 7H49M8 7L12 18M25 7L29 17M50 14H42L39 20H49L44 31H34" stroke="#ffc473" stroke-width="3.4" stroke-linejoin="bevel"/></svg>Walid Sharif</a><nav class="ns-nav" aria-label="Main"><a href="../night-shift/#experiments">Experiments</a><a class="ns-about-link" href="../night-shift/#about">About</a><a class="ns-git" aria-label="Walid Sharif on GitHub" href="https://github.com/walidsharif-dev" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.4 11.4 0 0 0-3.6 22.2c.57.1.8-.25.8-.55v-2.14c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.77 2.7 1.26 3.35.97.1-.75.4-1.25.73-1.54-2.56-.29-5.24-1.28-5.24-5.72 0-1.27.45-2.3 1.19-3.1-.12-.3-.52-1.47.11-3.05 0 0 .96-.31 3.14 1.18a10.85 10.85 0 0 1 5.72 0c2.18-1.49 3.14-1.18 3.14-1.18.64 1.58.24 2.75.12 3.04.74.81 1.18 1.84 1.18 3.11 0 4.45-2.69 5.42-5.25 5.71.41.36.78 1.06.78 2.14v3.12c0 .31.21.66.8.55A11.4 11.4 0 0 0 12 .9Z"/></svg><span>GitHub</span><span class="external">↗</span></a></nav></div></header><main id="main"><div class="ns-frame"><div class="ns-title"><div><p class="ns-flag">Experiment 04 / Venture economics</p><h1>Pilot or Pass?</h1><p class="ns-lede">Would you fund a harbour robotics trial?</p></div><a class="ns-code" href="https://github.com/walidsharif-dev/pilot-or-pass">View source ↗</a></div><div id="app"></div></div></main><footer class="ns-footer"><div class="ns-frame"><a href="../night-shift/">© Walid Sharif · Night Shift</a><a href="../night-shift/#experiments">All experiments</a><a class="ns-next" href="../lightwake/">Next · Lightwake →</a></div></footer><noscript>Enable JavaScript to try the interactive experiments.</noscript>
+<script>(function(){
+"use strict";
+const { analyse, months, baseline, fields, stressCase } = (()=>{
+/** A fictional replacement-cost model. All cash arithmetic is in integer cents. */
+const months = 36;
+
+const baseline = Object.freeze({
+  moves: 1000, current: 6, proposed: 2, fixed: 1500, upfront: 60000
+});
+
+const fields = Object.freeze([
+  {key: 'moves', label: 'Monthly moves', max: 1000000},
+  {key: 'current', label: 'Current cost / move', max: 100000},
+  {key: 'proposed', label: 'Robot cost / move', max: 100000},
+  {key: 'fixed', label: 'Extra overhead / month', max: 100000000},
+  {key: 'upfront', label: 'Upfront investment', max: 1000000000}
+]);
+
+/** Parse complete, non-negative decimal values. Never interpret a blank field as zero. */
+function readInputs(raw) {
+  const errors = {};
+  const values = {};
+  for (const {key, max} of fields) {
+    const value = raw?.[key];
+    const s = typeof value === 'number' || typeof value === 'string' ? String(value).trim() : '';
+    const format = key === 'moves' ? /^\d+$/ : /^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/;
+    if (!format.test(s)) {
+      errors[key] = key === 'moves'
+        ? 'Use a whole number of moves, zero or more.'
+        : 'Use a non-negative amount with up to two decimal places.';
+    } else if (Number(s) > max) {
+      errors[key] = 'Maximum ' + max.toLocaleString('en-AU') + '.';
+    } else {
+      values[key] = Number(s);
+    }
+  }
+  return {errors, values};
+}
+
+// Minimum whole moves covering a non-negative amount. Non-positive savings
+// per move have special interpretations at zero spend, exposed by volumeRule.
+function minimumVolume(amount, margin) {
+  if (amount === 0) return 0;
+  return margin > 0 ? Math.ceil(amount / margin) : null;
+}
+
+function analyse(raw) {
+  const {values, errors} = readInputs(raw);
+  if (Object.keys(errors).length) return {errors, result: null};
+  const cents = n => Math.round(n * 100);
+  const margin = cents(values.current) - cents(values.proposed);
+  const fixed = cents(values.fixed);
+  const upfront = cents(values.upfront);
+  const net = margin * values.moves - fixed;
+  const cash = Array.from({length: months + 1}, (_, m) => (net * m - upfront || 0) / 100);
+  const result = {
+    ...values,
+    margin: margin / 100,
+    net: net / 100,
+    operatingVolume: minimumVolume(fixed, margin),
+    recoveryVolume: minimumVolume(fixed * months + upfront, margin * months),
+    volumeRule: margin < 0 ? 'zero-only' : margin === 0 ? 'all' : 'minimum',
+    payback: upfront === 0 ? 0 : net > 0 ? upfront / net : null,
+    recoveryMonth: upfront === 0 ? 0 : net > 0 ? Math.ceil(upfront / net) : null,
+    cash
+  };
+  return {errors, result};
+}
+
+/** Copy the full comparison case, changing only its integer demand. */
+function stressCase(base, proportion = 0.7) {
+  if (!(Number.isFinite(proportion) && proportion >= 0 && proportion <= 1)) {
+    throw new RangeError('Demand proportion must lie between zero and one.');
+  }
+  const {values, errors} = readInputs(base);
+  if (Object.keys(errors).length) throw new RangeError('Invalid base case.');
+  // The built-in 30% cut must round a true half-move upwards. For example,
+  // 45 * 0.7 is represented just below 31.5 in binary floating point.
+  const scaled = proportion === 0.7 ? values.moves * 7 / 10 : values.moves * proportion;
+  return {...values, moves: Math.round(scaled)};
+}
+
+;return {months,baseline,fields,readInputs,analyse,stressCase}
+})();
+
+
+const names = ['Baseline', 'Alternative'];
+const palette = ['#60c9ff', '#ffc16b'];
+const number = new Intl.NumberFormat('en-AU', {maximumFractionDigits: 2});
+const whole = new Intl.NumberFormat('en-AU', {maximumFractionDigits: 0});
+const money = n => (n < 0 ? '−' : '') + 'A$' + number.format(Math.abs(n));
+const moneySigned = n => (n > 0 ? '+' : '') + money(n);
+
+function volume(r) {
+  if (r.operatingVolume === null) return 'No volume';
+  if (r.volumeRule === 'zero-only') return '0 only';
+  if (r.volumeRule === 'all') return 'Any volume';
+  return whole.format(r.operatingVolume) + (r.operatingVolume === 1 ? ' move' : ' moves');
+}
+
+function payback(r) {
+  if (!r.upfront) return 'No outlay';
+  if (r.payback === null) return 'No payback';
+  // Avoid rounding across a cash recovery boundary such as 36.000004 months.
+  const nearest = Math.round(r.payback);
+  const printed = number.format(r.payback);
+  const value = r.payback < 0.01 ? '&lt;0.01' :
+    r.payback !== nearest && printed === number.format(nearest) ?
+      (r.payback > nearest ? '&gt;' : '&lt;') + printed : printed;
+  return value + ' mo' + (r.payback > months ? '<small>Beyond chart</small>' : '');
+}
+
+function caseInsight(r) {
+  if (r.recoveryVolume === null) {
+    return 'More moves cannot close the gap. The robot needs a lower cost per move to cover the extra spend.';
+  }
+  if (r.volumeRule === 'zero-only') {
+    return 'Each move loses money. Only an idle fleet avoids a loss.';
+  }
+  if (r.volumeRule === 'all') {
+    return 'All volumes leave costs unchanged. This case has no financial upside.';
+  }
+  if (r.recoveryVolume === 0) {
+    return 'There is no fixed spend. Every move saves ' + money(r.margin) + '.';
+  }
+  const delta = r.moves - r.recoveryVolume;
+  const count = value => whole.format(value) + (value === 1 ? ' move' : ' moves');
+  return `At least <strong>${count(r.recoveryVolume)} per month</strong> ${r.recoveryVolume === 1 ? 'is' : 'are'} needed to cover all costs by month ${months}. ` +
+    (delta >= 0 ? `Losing ${count(delta + 1)} a month would put this case below that threshold.` :
+      `This case falls short by ${count(-delta)} a month.`);
+}
+
+function entryRow({key, label, max}) {
+  const hasDollar = key !== 'moves';
+  return `<tr><th scope="row">${label}</th>${names.map((name, i) => `<td>
+    <label class="pp-entry">${hasDollar ? '<span aria-hidden="true">$</span>' : ''}
+      <input type="text" inputmode="${hasDollar ? 'decimal' : 'numeric'}" autocomplete="off"
+        id="pp-${i}-${key}" data-case="${i}" data-field="${key}"
+        aria-label="${name} ${label}${hasDollar ? ' in AUD' : ''}"
+        title="Maximum ${number.format(max)}${hasDollar ? ' AUD' : ' moves'}">
+    </label></td>`).join('')}</tr>`;
+}
+
+function seriesName(i) {
+  return `<span class="pp-key pp-c${i}">${names[i]}</span>`;
+}
+
+function frame() {
+  return `<section class="pp" aria-label="Fictional harbour trial">
+  <article class="pp-inputs">
+    <div class="pp-top">
+      <h2>Trial assumptions</h2>
+      <button id="pp-reset" type="button"><svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3v6h6M3 9a7 7 0 1 1 2 6"/></svg>Reset</button>
+    </div>
+    <table aria-label="Edit both scenarios">
+      <thead><tr><th scope="col">Fictional AUD</th><th scope="col">${seriesName(0)}</th><th scope="col">${seriesName(1)}</th></tr></thead>
+      <tbody>${fields.map(entryRow).join('')}</tbody>
+    </table>
+    <div id="pp-errors" role="alert"></div>
+    <div class="pp-actions">
+      <button id="pp-stress" type="button" title="Copy the baseline and cut monthly moves by 30%">Cut demand 30%</button>
+      <button id="pp-quiet" type="button" title="Try exactly 300 monthly moves in the alternative">Try 300 moves</button>
+      <button id="pp-copy" type="button">Copy baseline</button>
+    </div>
+    <p class="pp-hint">These shortcuts copy baseline costs to the alternative. You can also edit each column directly.</p>
+    <table class="pp-metrics" aria-label="Results comparing the two cases">
+      <thead><tr><th scope="col">Results</th><th scope="col">${seriesName(0)}</th><th scope="col">${seriesName(1)}</th></tr></thead>
+      <tbody id="pp-results" aria-live="polite"></tbody>
+    </table>
+  </article>
+  <article class="pp-chart">
+    <div class="pp-top">
+      <h2>Cumulative cash flow</h2><span class="pp-horizon">36 months</span>
+    </div>
+    <div class="pp-totals">
+      ${names.map((_, i) => `<div>${seriesName(i)}<strong id="pp-out-${i}">—</strong></div>`).join('')}
+    </div>
+    <div class="pp-plot" id="pp-plot" role="img" aria-label="Cumulative cash flow by month"></div>
+    <label class="pp-time" for="pp-month"><span id="pp-current">Month 36</span>
+      <input type="range" id="pp-month" min="0" max="36" step="1" value="36" aria-label="Inspect cash flow at month">
+    </label>
+    <div class="pp-insight" id="pp-insight"></div>
+  </article>
+  <details class="pp-method">
+    <summary>Inspect the arithmetic and trial assumptions</summary>
+    <div id="pp-maths"></div>
+    <p>A move is one completed container transfer. Both methods handle the same volume within each case. Extra overhead is the additional monthly fixed cost of the robot option. A positive figure means cash saved by replacing the current method. The model deducts setup at month zero and credits equal net savings at each month-end.</p>
+    <p>Operating break-even is the smallest whole monthly volume that covers the extra overhead. Simple payback divides the outlay by positive monthly savings. A ring on the zero line marks that ratio if it falls within 36 months. For fractional payback, cash recovers at the next month-end. Zero upfront cost means there is no investment to recover, even when operations lose money.</p>
+    <p>These fictional figures exclude financing, tax, discounting, inflation, ramp-up, resale and unexpected downtime. Before backing a pilot, log completed moves and actual labour, energy and support costs on comparable shifts, including idle time and interventions. Recheck the cost gap and monthly volume against the recovery threshold.</p>
+  </details>
+  </section>`;
+}
+
+function arithmetic(r, i) {
+  if (!r) return `<div><h3>${names[i]}</h3>Check the highlighted inputs.</div>`;
+  const net = money(r.net);
+  const recovery = r.recoveryMonth ? `First non-negative month-end: ${whole.format(r.recoveryMonth)}.` : '';
+  return `<div><h3>${seriesName(i)}</h3>
+    <p><strong>Savings per move</strong> ${money(r.current)} − ${money(r.proposed)} = ${money(r.margin)}</p>
+    <p><strong>Net per month</strong> ${whole.format(r.moves)} × (${money(r.margin)}) − ${money(r.fixed)} = ${net}</p>
+    <p><strong>Operating break-even</strong> ${r.margin > 0 ? `${money(r.fixed)} ÷ ${money(r.margin)}, rounded up = ` : ''}${volume(r)}</p>
+    <p><strong>Simple payback</strong> ${r.payback ? `${money(r.upfront)} ÷ ${net} ≈ ` : ''}${payback(r)}. ${recovery}</p>
+    <p><strong>Month 36</strong> 36 × (${net}) − ${money(r.upfront)} = ${money(r.cash[months])}</p>
+  </div>`;
+}
+
+function tickLabel(value) {
+  const absolute = Math.abs(value);
+  const [scale, suffix] = absolute >= 1e12 ? [1e12, 'T'] : absolute >= 1e9 ? [1e9, 'B'] :
+    absolute >= 1e6 ? [1e6, 'M'] : absolute >= 1000 ? [1000, 'k'] : [1, ''];
+  return (value < 0 ? '−' : '') + '$' + number.format(absolute / scale) + suffix;
+}
+
+function makePlot(results, month, width) {
+  const series = results.filter(Boolean);
+  if (!series.length) return {html: '<p>Correct the highlighted amounts to compare cash flow.</p>'};
+  const values = [0, ...series.flatMap(r => [r.cash[0], r.cash[months]])];
+  const lo = Math.min(...values);
+  const hi = Math.max(...values);
+  const span = hi - lo || 2;
+  const base = 10 ** Math.floor(Math.log10(span / 4));
+  const multiples = base < 0.1 ? [1, 2, 5, 10] : [1, 2, 2.5, 5, 10];
+  const step = Math.max(0.01, multiples.find(k => k * base >= span / 4) * base);
+  const bottom = hi === lo ? -1 : Math.floor(lo / step);
+  const top = hi === lo ? 1 : Math.ceil(hi / step);
+  const ticks = Array.from({length: top - bottom + 1}, (_, i) => (i + bottom) * step);
+  const left = Math.max(...ticks.map(n => tickLabel(n).length)) * 7 + 14;
+  const height = width < 390 ? 222 : 249;
+  const right = width - 14;
+  const x = m => left + (right - left) * m / months;
+  const y = value => 14 + (top - value / step) / (top - bottom) * (height - 49);
+  const xTicks = width < 400 ? [0, 12, 24, 36] : [0, 6, 12, 18, 24, 30, 36];
+  const overlap = results[0] && results[1] && results[0].cash[0] === results[1].cash[0] && results[0].cash[months] === results[1].cash[months];
+  const lines = results.map((r, i) => {
+    if (!r) return '';
+    const path = r.cash.map((v, m) => (m ? 'L' : 'M') + x(m) + ' ' + y(v)).join(' ');
+    return `<path d="${path}L${right} ${y(0)}H${left}Z" fill="url(#pp-fill-${i})"/>
+      <path d="${path}" fill="none" stroke="${palette[i]}" stroke-width="${i ? 2.5 : 3}" ${i ? 'stroke-dasharray="6 5"' : ''}/>
+      ${r.payback > 0 && r.payback <= months ? `<circle cx="${x(r.payback)}" cy="${y(0)}" r="4" stroke="${palette[i]}" stroke-width="2" fill="#0b1827"/>` : ''}`;
+  });
+  const marks = results.map((r, i) => r ? `<g fill="${palette[i]}">
+    <circle cx="${x(month)}" cy="${y(r.cash[month])}" r="${i ? 8 : 10}" opacity=".16"/>
+    <circle cx="${x(month)}" cy="${y(r.cash[month])}" r="${i ? 4 : 5}" stroke="#081726" stroke-width="1.5"/>
+    </g>` : '');
+  const html = `<svg aria-hidden="true" viewBox="0 0 ${width} ${height}" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>${palette.map((c, i) => `<linearGradient id="pp-fill-${i}" x1="0" x2="1" y1="0" y2="0"><stop stop-color="${c}" stop-opacity=".04"/><stop offset="1" stop-color="${c}" stop-opacity=".17"/></linearGradient>`).join('')}</defs>
+    ${xTicks.map(m => `<line x1="${x(m)}" x2="${x(m)}" y1="13" y2="${height - 35}" stroke="#213748" stroke-dasharray="2 4"/>
+      <text x="${x(m)}" y="${height - 12}" text-anchor="middle">${m}</text>`).join('')}
+    ${ticks.map(n => `<line x1="${left}" x2="${right}" y1="${y(n)}" y2="${y(n)}" stroke="${n === 0 ? '#7895a7' : '#263d50'}" />
+      <text x="${left - 10}" y="${y(n) + 4}" text-anchor="end">${tickLabel(n)}</text>`).join('')}
+    ${lines.join('')}
+    <line x1="${x(month)}" x2="${x(month)}" y1="8" y2="${height - 30}" stroke="#e0edf7" opacity=".5" stroke-dasharray="3 4"/>
+    ${marks.join('')}
+  </svg>${overlap ? '<small>Identical cash flows. Both paths coincide.</small>' : ''}`;
+  return {html, left, right};
+}
+
+function mount(root) {
+  root.innerHTML = frame();
+  const pick = selector => root.querySelector(selector);
+  const input = (i, key) => pick(`#pp-${i}-${key}`);
+  const plot = pick('#pp-plot');
+  const scrubber = pick('#pp-month');
+  const shortcuts = [...root.querySelectorAll('.pp-actions button')];
+  const apply = (i, data) => fields.forEach(({key}) => { input(i, key).value = data[key]; });
+  const read = i => Object.fromEntries(fields.map(({key}) => [key, input(i, key).value]));
+  let cases = [];
+  let boundaries;
+  function showMonth() {
+    const m = Number(scrubber.value);
+    const label = `Month ${m}`;
+    pick('#pp-current').textContent = label;
+    const brief = cases.map((r, i) => {
+      const amount = r ? moneySigned(r.cash[m]) : '—';
+      const output = pick('#pp-out-' + i);
+      output.textContent = amount;
+      output.classList.toggle('pp-long', amount.length > 10);
+      return names[i] + ' ' + amount;
+    }).join(', ');
+    scrubber.setAttribute('aria-valuetext', label + ', ' + brief);
+    plot.setAttribute('aria-label', `Cumulative cash flow over ${months} months. ${label}, ${brief}. Use the slider to inspect each month.`);
+    boundaries = makePlot(cases, m, Math.max(220, plot.clientWidth));
+    plot.innerHTML = boundaries.html;
+  }
+
+  function refresh() {
+    const invalid = [];
+    cases = names.map((name, i) => {
+      const {result, errors} = analyse(read(i));
+      for (const {key, label} of fields) {
+        const el = input(i, key);
+        if (errors[key]) {
+          const id = 'pp-err-' + i + '-' + key;
+          invalid.push(`<p id="${id}">${name}, ${label.toLowerCase()}. ${errors[key]}</p>`);
+          el.setAttribute('aria-invalid', 'true');
+          el.setAttribute('aria-describedby', id);
+        } else {
+          el.removeAttribute('aria-invalid');
+          el.removeAttribute('aria-describedby');
+        }
+      }
+      return result;
+    });
+    pick('#pp-errors').innerHTML = invalid.join('');
+    shortcuts.forEach(button => { button.disabled = !cases[0]; });
+    const rows = [
+      ['Monthly net savings', r => moneySigned(r.net)],
+      ['Operating break-even', volume],
+      ['Simple payback', payback]
+    ];
+    pick('#pp-results').innerHTML = rows.map(([label, format]) => `<tr><th scope="row">${label}</th>${cases.map(r => `<td>${r ? format(r) : '—'}</td>`).join('')}</tr>`).join('');
+    pick('#pp-maths').innerHTML = cases.map(arithmetic).join('');
+    const chosen = cases[0] || cases[1];
+    pick('#pp-insight').innerHTML = chosen ? `<h3>${cases[0] ? 'Baseline' : 'Alternative'} recovery threshold</h3><p>${caseInsight(chosen)}</p>` : '';
+    showMonth();
+  }
+
+  function reset() {
+    apply(0, baseline);
+    apply(1, stressCase(baseline, 0.75));
+    scrubber.value = months;
+    refresh();
+  }
+  pick('#pp-reset').addEventListener('click', reset);
+  shortcuts.forEach(button => button.addEventListener('click', () => {
+    const base = read(0);
+    const next = stressCase(base, button.id === 'pp-stress' ? 0.7 : 1);
+    if (button.id === 'pp-quiet') next.moves = 300;
+    apply(1, next);
+    scrubber.value = months;
+    refresh();
+  }));
+  root.querySelectorAll('.pp-entry input').forEach(el => el.addEventListener('input', refresh));
+  scrubber.addEventListener('input', showMonth);
+  function inspect(event) {
+    if (!boundaries?.right) return;
+    const {left, right} = boundaries;
+    const offset = event.clientX - plot.getBoundingClientRect().left;
+    const value = Math.min(months, Math.max(0, Math.round((offset - left) * months / (right - left))));
+    if (Number(scrubber.value) !== value) {
+      scrubber.value = value;
+      showMonth();
+    }
+  }
+  plot.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    plot.setPointerCapture(event.pointerId);
+    inspect(event);
+  });
+  plot.addEventListener('pointermove', event => {
+    if (plot.hasPointerCapture(event.pointerId)) inspect(event);
+  });
+  reset();
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(() => {
+      if (!plot.isConnected) observer.disconnect();
+      else showMonth();
+    });
+    observer.observe(plot);
+  }
+}
+
+;mount(document.getElementById("app"));
+})();</script></body></html>
