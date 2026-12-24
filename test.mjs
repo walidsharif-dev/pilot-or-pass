@@ -125,3 +125,13 @@ test('whole-move thresholds straddle both inequalities across varied synthetic c
     }
   }
 });
+
+test('A 30% demand cut turns a 24-month payback into a shortfall at month 36', () => {
+  const stress = scenario(stressCase(baseline));
+  assert.equal(stress.moves, 700);
+  assert.equal(stress.net, 1300);
+  assert.equal(stress.cash[months], -13200);
+  assert.equal(stress.recoveryMonth, 47);
+  assert.equal(stress.recoveryVolume, 792);
+  assert.equal(baseline.moves, 1000);
+});

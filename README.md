@@ -1,11 +1,10 @@
-# Pilot or Pass?
+# Pilot or Pass? · Robotics trial payback model
 
-Would you fund a harbour robotics trial?
+At 791 moves a month the trial is A$96 short after three years. At 792 it finishes A$48 ahead. The only change is one more move each month.
 
-**[Try Pilot or Pass?](https://walidsharif-dev.github.io/pilot-or-pass/)** · [Night Shift portfolio](https://walidsharif-dev.github.io/night-shift/) · [Walid Sharif](https://github.com/walidsharif-dev)
+**[Try Pilot or Pass?](https://walidsharif-dev.github.io/pilot-or-pass/)** · [Watch the 36-second film](https://walidsharif-dev.github.io/pilot-or-pass/watch.html) · [Transcript](media/TRANSCRIPT.md) · [Release notes](RELEASE.md)
 
-[![Pilot or Pass? running in a desktop browser](preview.jpg)](https://walidsharif-dev.github.io/pilot-or-pass/)
-
+[![Two cumulative cash projections cross the recovery threshold at different times](media/cover.jpg)](https://walidsharif-dev.github.io/pilot-or-pass/)
 
 ## The experiment
 
@@ -37,17 +36,23 @@ Run a small matched-shift trial. Count completed transfers, operator interventio
 
 ## Run and verify
 
-Use Node.js 24. There are no package downloads, API keys or runtime dependencies. Run these commands from this repository.
+Use Node.js 24. The build needs no package downloads, hosted model or API key.
 
 ```sh
 node --test test.mjs verify-types.mjs
 node build.mjs
 ```
 
-Open `dist/index.html` directly for this experiment. To follow links between projects, serve sibling folders under their repository names or use the published sites. The preview in the release bundle includes all six pages in one file.
+[The model](engine.mjs) calculates the result. [The interface](app.mjs) reads inputs and draws the view. [The build](build.mjs) combines both with the styles and shell into `dist/index.html`. Open that file directly for a single experiment. For the full journey, serve sibling project folders under their repository names. [Setup and feedback](CONTRIBUTING.md) explains how.
 
-The build checks syntax, runtime data types and model behaviour before producing a self-contained HTML page. The Pages workflow tests pull requests. It publishes successful builds from main when Pages uses GitHub Actions. The standalone browser entry point is `app.mjs`, and `engine.mjs` contains the calculation model.
+[Full screenshot](preview.jpg) · [Animated excerpt](media/preview.webp) · [Download MP4](media/demo.mp4) · [English captions](media/demo.vtt)
+
+## What comes next
+
+Compare 375 and 792 monthly moves using the starting costs. Show the monthly surplus and 36-month cash balance for both cases in Australian dollars.
+
+[Roadmap](ROADMAP.md) · [Issues](https://github.com/walidsharif-dev/pilot-or-pass/issues) · [Security](SECURITY.md) · [Changes](CHANGELOG.md)
 
 ## Credits
 
-Part of Walid Sharif’s Night Shift, developed with AI assistance from OpenAI Codex. The fictional data, graphics and interface were created for this project. The GitHub mark identifies the profile link and belongs to GitHub. No third-party runtime libraries, tracking scripts or hosted fonts are included.
+This fictional experiment is part of [Night Shift](https://walidsharif-dev.github.io/night-shift/), a portfolio by [Walid Sharif](https://walidsharif.com/) in Perth, Western Australia. The project uses simulated data and was developed with assistance from OpenAI Codex. The GitHub mark identifies the profile link and belongs to GitHub. The recording shows the local application with simulated inputs. The code and artwork have no general reuse licence.
