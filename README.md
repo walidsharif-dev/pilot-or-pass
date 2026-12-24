@@ -34,6 +34,19 @@ Volumes and costs are static. The model excludes financing, tax, discounting, in
 
 Run a small matched-shift trial. Count completed transfers, operator interventions, energy use and downtime for each method under comparable loads. Compare the observed cost gap and sustainable volume with the recovery threshold. A useful extension would replay the distribution of measured shifts instead of assuming a constant month.
 
+## How much room is there for error?
+
+Set demand to 792 moves a month and keep all other starting values. Increase only the monthly overhead by A$2.
+
+| Monthly overhead | Monthly savings | Cash after 36 months | Moves needed for recovery |
+| --- | ---: | ---: | ---: |
+| A$1,500 | A$1,668 | +A$48 | 792 per month |
+| A$1,502 | A$1,666 | −A$24 | 793 per month |
+
+A change of A$72 over the whole trial erases the margin. Before relying on a threshold, identify which input would be hardest to estimate that precisely.
+
+[Explore the Innovation Laboratory](https://walidsharif.com/lab/) · [Ascentborn, entrepreneurship and mentorship](https://ascentborn.com/)
+
 ## Run and verify
 
 Use Node.js 24. The build needs no package downloads, hosted model or API key.
