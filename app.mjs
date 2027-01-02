@@ -182,6 +182,8 @@ export function mount(root) {
   const read = i => Object.fromEntries(fields.map(({key}) => [key, input(i, key).value]));
   let cases = [];
   let boundaries;
+  let renderedWidth;
+  const plotWidth = () => Math.max(220, plot.clientWidth);
   function showMonth() {
     const m = Number(scrubber.value);
     const label = `Month ${m}`;
@@ -195,7 +197,8 @@ export function mount(root) {
     }).join(', ');
     scrubber.setAttribute('aria-valuetext', label + ', ' + brief);
     plot.setAttribute('aria-label', `Cumulative cash flow over ${months} months. ${label}, ${brief}. Use the slider to inspect each month.`);
-    boundaries = makePlot(cases, m, Math.max(220, plot.clientWidth));
+    renderedWidth = plotWidth();
+    boundaries = makePlot(cases, m, renderedWidth);
     plot.innerHTML = boundaries.html;
   }
 
@@ -268,9 +271,18 @@ export function mount(root) {
   });
   reset();
   if ('ResizeObserver' in window) {
+    // Changing the SVG aspect ratio can also resize its container vertically.
+    // Defer writes until the next frame and ignore height-only notifications.
+    let pending = false;
     const observer = new ResizeObserver(() => {
-      if (!plot.isConnected) observer.disconnect();
-      else showMonth();
+      if (!plot.isConnected) return observer.disconnect();
+      if (pending || plotWidth() === renderedWidth) return;
+      pending = true;
+      requestAnimationFrame(() => {
+        pending = false;
+        if (!plot.isConnected) return observer.disconnect();
+        if (plotWidth() !== renderedWidth) showMonth();
+      });
     });
     observer.observe(plot);
   }
